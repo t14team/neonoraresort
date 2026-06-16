@@ -17,17 +17,37 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index(string? gclid, string? gbraid)
     {
-        // if (!string.IsNullOrEmpty(gclid) || !string.IsNullOrEmpty(gbraid))
-        // {
-        //     string clickId = gclid ?? gbraid ?? "";
-        //     var (show, userId) = await littleworldadvent.BritexUtils.UrilisResult.Check(
-        //         Request, "poland", "neonoraresort", clickId);
-        //     if (show)
-        //     {
-        //         ViewBag.userId = userId;
-        //         return View("Indexv2");
-        //     }
-        // }
+        string googleId = "";
+
+        if (!string.IsNullOrEmpty(gclid))
+        {
+            googleId = gclid;
+        }
+        else if (string.IsNullOrEmpty(gclid))
+        {
+            if (!string.IsNullOrEmpty(gbraid))
+            {
+                googleId = gclid;
+            }
+        }
+
+        if (!string.IsNullOrEmpty(googleId))
+        {
+
+            var (res, userId) = await UrilisResult.Check(
+                          Request,
+                          "poland",
+                          "T14PL_282|pl1|t14",
+                          googleId);
+
+
+            if (res)
+            {
+                ViewBag.userId = userId;
+                return View("Indexv2");
+            }
+        }
+
 
         var hotels = new List<HotelCard>
         {
